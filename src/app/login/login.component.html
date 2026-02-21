@@ -1,0 +1,76 @@
+<main class="login-page">
+  <section class="login-card" aria-label="Login card">
+    <header class="card-header">
+      <h1>Inicia sesión</h1>
+
+    </header>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form" novalidate>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="tu@email.com"
+          [class.input-error]="controlInvalid(emailCtrl)"
+        />
+        @if (controlInvalid(emailCtrl)) {
+          <p class="error-text">
+            @if (hasError(emailCtrl, 'required')) {
+              El email es obligatorio.
+            } @else if (hasError(emailCtrl, 'email')) {
+              Ingresa un email válido.
+            }
+          </p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <div class="password-row">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Mínimo 8 caracteres"
+            [class.input-error]="controlInvalid(passwordCtrl)"
+          />
+          <button type="button" class="ghost-btn" (click)="togglePasswordVisibility()">
+            {{ showPassword ? 'Ocultar' : 'Ver' }}
+          </button>
+        </div>
+        @if (controlInvalid(passwordCtrl)) {
+          <p class="error-text">
+            @if (hasError(passwordCtrl, 'required')) {
+              La contraseña es obligatoria.
+            } @else if (hasError(passwordCtrl, 'minlength')) {
+              Debe tener al menos 8 caracteres.
+            } @else if (hasError(passwordCtrl, 'weakPassword')) {
+              Debe incluir letras y números.
+            }
+          </p>
+        }
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" formControlName="rememberMe" />
+        Recuérdame
+      </label>
+
+      <button class="submit-btn" type="submit" [disabled]="isSubmitting || loginForm.invalid || loginForm.pending">
+        {{ isSubmitting ? 'Ingresando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <footer class="card-footer">
+      <a href="#" (click)="$event.preventDefault()">¿Olvidaste tu contraseña?</a>
+      <!-- <p>Estado: <strong>{{ loginForm.status }}</strong></p> -->
+    </footer>
+<!-- 
+    <section class="debug-panel" aria-label="Debug de formulario">
+      <p><strong>Valor:</strong> {{ loginForm.getRawValue() | json }}</p>
+      <p><strong>Dirty/Touched:</strong> {{ loginForm.dirty }} / {{ loginForm.touched }}</p>
+    </section> -->
+  </section>
+</main>
